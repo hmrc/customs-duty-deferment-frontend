@@ -17,7 +17,7 @@ object AppDependencies {
   val test: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"       %% "bootstrap-test-play-30" % bootstrapVersion % Test,
     "org.jsoup"          % "jsoup"                  % "1.22.2",
-    "org.scalatestplus" %% "mockito-4-11"           % "3.2.18.0"       % Test,
+    "org.scalatestplus" %% "mockito-4-11"           % "3.2.18.0"       % Test, 
     "uk.gov.hmrc.mongo" %% "hmrc-mongo-play-30"     % hmrcMongoVersion
   )
 }
