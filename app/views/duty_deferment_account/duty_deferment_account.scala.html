@@ -23,15 +23,19 @@
 
     @layout(pageTitle = Some(messages("cf.account.detail.title")), backLink = Some(appConfig.financialsHomepage)) {
 
-        @model.accountNumberMsg
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+                @model.accountNumberMsg
 
-        @model.ddStatementHeading
+                @model.ddStatementHeading
 
-        @model.requestedStatement.map(identity)
+                @model.requestedStatement.map(identity)
 
-        @model.directDebitInfoMsg
+                @model.directDebitInfoMsg
 
-        @model.currentStatements.h2Heading.map(identity)
+                @model.currentStatements.h2Heading.map(identity)
+            </div>
+        </div>
 
         @model.currentStatements.firstPopulatedStatements.map { statement =>
             @statement.historicEoriHeading.map(identity)
@@ -48,18 +52,22 @@
             @statement.accordian
         }
 
-        @model.currentStatements.noStatementMsg.map(identity)
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+                @model.currentStatements.noStatementMsg.map(identity)
 
-        <div id="missing-documents-guidance" class="govuk-!-padding-top-2">
-            @model.statOlderThanSevenMonths.h2Heading
-            @model.statOlderThanSevenMonths.link.map(identity)
-            @model.statOlderThanSevenMonths.inset.map(identity)
-        </div>
+                <div id="missing-documents-guidance" class="govuk-!-padding-top-9">
+                    @model.statOlderThanSevenMonths.h2Heading
+                    @model.statOlderThanSevenMonths.link.map(identity)
+                    @model.statOlderThanSevenMonths.inset.map(identity)
+                </div>
 
-        <div id="dd-support-heading" class="govuk-!-padding-top-2">
-            @model.helpAndSupport.h2Heading
-            @model.helpAndSupport.paragraph.map(identity)
-            @model.helpAndSupport.inset.map(identity)
+                <div id="dd-support-heading" class="govuk-!-padding-top-2">
+                    @model.helpAndSupport.h2Heading
+                    @model.helpAndSupport.paragraph.map(identity)
+                    @model.helpAndSupport.inset.map(identity)
+                </div>
+            </div>
         </div>
 
     }
