@@ -23,6 +23,7 @@
 @import uk.gov.hmrc.hmrcfrontend.views.html.components.HmrcTimeoutDialog
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.timeoutdialog.TimeoutDialog
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage._
+@import views.html.components.fullWidthMainContent
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.userresearchbanner.UserResearchBanner
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.backlink.BackLink
 @import uk.gov.hmrc.govukfrontend.views.viewmodels.servicenavigation.ServiceNavigation
@@ -39,7 +40,8 @@
         hmrcReportTechnicalIssueHelper: HmrcReportTechnicalIssueHelper,
         hmrcTimeoutDialog: HmrcTimeoutDialog,
         autocompleteCss: HmrcAccessibleAutocompleteCss,
-        autocompleteJavascript: HmrcAccessibleAutocompleteJavascript
+        autocompleteJavascript: HmrcAccessibleAutocompleteJavascript,
+        fullWidthMainContent: fullWidthMainContent
 )
 
 @(
@@ -106,7 +108,8 @@
         backLink = backLink.map(href => BackLink(href = href)),
         templateOverrides = TemplateOverrides(
             additionalHeadBlock = Some(additionalHead),
-            additionalScriptsBlock = Some(autocompleteJavascript())
+            additionalScriptsBlock = Some(autocompleteJavascript()),
+            mainContentLayout = Some(fullWidthMainContent(_))
         ),
         banners = Banners(
             phaseBanner = Some(PhaseBanner(tag = Some(Tag(content = Text("Beta"))), content = HtmlContent(phaseBannerContent))),
