@@ -6,7 +6,7 @@ resolvers += Resolver.typesafeRepo("releases")
 
 ThisBuild / libraryDependencySchemes += "org.scala-lang.modules" %% "scala-xml" % VersionScheme.Always // Resolves versions conflict
 
-addSbtPlugin("uk.gov.hmrc"        % "sbt-auto-build"             % "3.24.0")
+addSbtPlugin("uk.gov.hmrc"        % "sbt-auto-build"             % "4.0.0")
 addSbtPlugin("uk.gov.hmrc"        % "sbt-distributables"         % "2.6.0")
 addSbtPlugin("org.playframework"  % "sbt-plugin"                 % "3.0.12")
 addSbtPlugin("com.github.sbt"     % "sbt-gzip"                   % "2.0.0")
